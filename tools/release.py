@@ -153,6 +153,7 @@ def make_vf():
         metrics[n] = (widths[n], g.xMin if g.numberOfContours else 0)
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=fontout.ASC, descent=-fontout.DESC, lineGap=0)
+    fb.font['head'].fontRevision = float(fontout.VERSION)
     fontout_names(fb, 'Regular')
     fb.setupOS2(sTypoAscender=fontout.ASC, sTypoDescender=-fontout.DESC, sTypoLineGap=0,
                 usWinAscent=fontout.ASC, usWinDescent=fontout.DESC, sxHeight=510, sCapHeight=690,

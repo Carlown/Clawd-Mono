@@ -1,4 +1,4 @@
-"""Package fonts + README + license into ClawdMono-v1.0.zip (and small per-part zips for the specimen)."""
+"""Package fonts + README + license into ClawdMono-v1.1.zip (and small per-part zips for the specimen)."""
 import os
 import zipfile
 
@@ -14,7 +14,7 @@ def main():
     fonts = os.path.join(ROOT, 'fonts')
     lic = os.path.join(ROOT, 'data', 'license', 'ARPHIC-PL.txt')
     readme = os.path.join(ROOT, 'README.md')
-    out = os.path.join(ROOT, 'ClawdMono-v1.0.zip')
+    out = os.path.join(ROOT, 'ClawdMono-v1.1.zip')
     with zipfile.ZipFile(out, 'w') as z:
         for f in sorted(os.listdir(fonts)):
             p = os.path.join(fonts, f)

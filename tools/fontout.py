@@ -7,7 +7,7 @@ from fontTools.fontBuilder import FontBuilder
 
 FAMILY = "Clawd Mono"
 FAMILY_ZH = "爪迹等宽"
-VERSION = "1.000"
+VERSION = "1.100"
 
 ASC, DESC = 960, 280
 UPM = 1000
@@ -87,6 +87,7 @@ def build_font(glyph_order, glyphs, cmap, style="Regular", weight=400, path=None
     )
     fb.setupPost(isFixedPitch=1, underlinePosition=-120, underlineThickness=60,
                  keepGlyphNames=post_names)
+    fb.font['head'].fontRevision = float(VERSION)
     fb.font['head'].macStyle = 1 if style == "Bold" else 0
     if fea:
         from fontTools.feaLib.builder import addOpenTypeFeaturesFromString

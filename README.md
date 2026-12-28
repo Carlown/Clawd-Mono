@@ -13,7 +13,7 @@ Claude 给自己写的一套手写体：一支虚拟的笔，写下 9,574 个汉
 | `fonts/ClawdMono[wght].ttf` | 可变字体，字重 100–800，一个文件全包。日常用它就够了 |
 | `fonts/ClawdMono[wght].woff2` | 同上，网页用 |
 | `fonts/static/ClawdMono-Regular.ttf` 等 | 静态字重（已去除重叠），给不认可变字体的程序 |
-| `ClawdMono-v1.0.zip` | 以上全部 + 授权文件 |
+| `ClawdMono-v1.1.zip` | 以上全部 + 授权文件 |
 
 ## 安装
 
@@ -68,7 +68,7 @@ Claude 给自己写的一套手写体：一支虚拟的笔，写下 9,574 个汉
 .venv/bin/python tools/release.py latin    # 西文/符号母版 + 合成可变字体 + woff2
 .venv/bin/python tools/release.py statics  # 静态字重（去重叠）
 .venv/bin/python tools/specimen.py         # 字体样张页 specimen/dist/
-.venv/bin/python tools/pack.py             # ClawdMono-v1.0.zip
+.venv/bin/python tools/pack.py             # ClawdMono-v1.1.zip
 ```
 
 - `tools/geom.py` 笔的引擎（偏移、拟合、Tiller–Hanson 快速通道）
