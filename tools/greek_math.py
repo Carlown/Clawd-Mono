@@ -98,10 +98,26 @@ def _Omega(G, c):
 @g('alpha', 0x3B1)
 def _alpha(G, c):
     p = P(c)
-    r = p.r
-    G.stroke(bowl_L(p, r - 10, p.xt, p.xb, p.ol, yj_top=XH - 90, yj_bot=120), prof=taper(start=JOIN, end=JOIN))
-    G.stroke(Sk(r - 10, p.st).L(r - 10, 120).V(r + 40, p.xb + 6, 0.55, 0.5).L(r + 60, p.xb + 6),
-             prof=lift())
+    k = 0.94
+    hw = p.hw * k
+    hh = p.hh * k
+    ol = 60 + hw
+    or_ = 490 - hw
+    xt = XH + OV - hh
+    xb = -OV + hh
+    xc = 362
+    yc = 240
+    # True Greek alpha: single flowing stroke from upper-right, crossing into
+    # the left oval and sweeping back down-right with a soft exit flick.
+    sk = (Sk(or_ + 6, XH - hh - 6)
+          .T(xc, yc, 248, 232, 0.36, 0.36)
+          .T(208, xb, 232, 180, 0.38, 0.44)
+          .H(ol, 258, 0.56, 0.58)
+          .V(212, xt, 0.58, 0.56)
+          .T(xc, yc, 0, 294, 0.44, 0.34)
+          .T(418, xb + 6, 294, 0, 0.34, 0.34)
+          .T(or_ + 16, xb + 54, 0, 44, 0.42, 0.32))
+    G.stroke(sk, prof=taper(start=LIFT, end=LIFT), scale=k)
 
 
 @g('beta', 0x3B2)

@@ -544,9 +544,14 @@ def _Z(G, c):
 def _zero(G, c):
     p = P(c)
     G.stroke(loop(MID, p.cot, -OV + p.hh, 64 + p.hw, 486 - p.hw, 0.6))
-    cw = (486 - 64) - 2 * c.W          # counter width
-    dw = min(c.W * 1.05, cw * 0.36)
-    G.dot(MID, 346, dw, min(dw * 1.75, 150))
+    # Default slashed zero with a thinner diagonal so the counter stays open.
+    rx = 211 - p.hw
+    ry = (p.cot - (-OV + p.hh)) / 2
+    cy = (p.cot + (-OV + p.hh)) / 2
+    dx, dy = rx * 0.70, ry * 0.70
+    t = min(1.0, max(0.0, (c.W - 22) / (138 - 22)))
+    k = 0.74 - 0.22 * t   # Thin ~0.74, Regular ~0.63, ExtraBold ~0.52
+    G.line(MID + dx, cy + dy, MID - dx, cy - dy, scale=k)
 
 
 @g('one', 0x31)
@@ -904,11 +909,13 @@ def spark(G, c, x, y, size=None):
     G.rpoly(pts, [R * 0.14 if i % 2 == 0 else r * 0.6 for i in range(8)])
 
 
-@g('zero.slash')
-def _zero_slash(G, c):
+@g('zero.dot')
+def _zero_dot(G, c):
     p = P(c)
     G.stroke(loop(MID, p.cot, -OV + p.hh, 64 + p.hw, 486 - p.hw, 0.6))
-    G.line(388, 560, 162, 130, scale=0.86)
+    cw = (486 - 64) - 2 * c.W          # counter width
+    dw = min(c.W * 1.05, cw * 0.36)
+    G.dot(MID, 346, dw, min(dw * 1.75, 150))
 
 
 @g('g.double')

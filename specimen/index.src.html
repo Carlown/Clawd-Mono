@@ -38,7 +38,7 @@
 
 html { -webkit-text-size-adjust: 100%; }
 body { background: var(--paper); color: var(--ink); font-family: var(--mono); font-size: var(--s0); line-height: 1.75;
-  font-feature-settings: "calt" 1; }
+  text-spacing-trim: normal; font-feature-settings: "calt" 1, "chws" 1; }
 .wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 a { color: var(--accent-ink); }
@@ -79,11 +79,10 @@ section { padding-block: 46px 10px; }
 .sh { display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-bottom: 22px; }
 .cells { display: flex; gap: 0; }
 .cell { width: 46px; height: 46px; display: grid; place-items: center; font-size: 34px; line-height: 1; font-weight: 500;
-  border: 1.5px solid var(--grid); margin-left: -1.5px; position: relative; background: var(--sheet); color: var(--ink); }
+  border: 1.5px solid var(--grid); margin-left: -1.5px; position: relative; color: var(--ink);
+  background: linear-gradient(var(--grid-2), var(--grid-2)) center/100% 1px no-repeat,
+    linear-gradient(var(--grid-2), var(--grid-2)) center/1px 100% no-repeat, var(--sheet); }
 .cell:first-child { margin-left: 0; }
-.cell::before, .cell::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
-.cell::before { background: linear-gradient(var(--grid-2), var(--grid-2)) center/100% 1px no-repeat,
-  linear-gradient(var(--grid-2), var(--grid-2)) center/1px 100% no-repeat; }
 .sh .en { font-size: 13px; color: var(--ink-3); letter-spacing: .12em; text-transform: uppercase; padding-bottom: 4px; }
 .sh p { flex-basis: 100%; margin: 4px 0 0; color: var(--ink-2); max-width: 46em; }
 
@@ -128,7 +127,8 @@ section { padding-block: 46px 10px; }
   box-shadow: 0 24px 50px -30px rgba(0, 0, 0, .6); }
 .term .tb { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: rgba(255,255,255,.04); font-size: 12px; color: var(--term-dim); }
 .term .tb i { width: 11px; height: 11px; border-radius: 50%; background: #3b3f49; display: inline-block; }
-.term pre { margin: 0; padding: 16px 18px 20px; font-family: var(--mono); font-size: 15px; line-height: 1.24; overflow-x: auto; }
+.term pre { margin: 0; padding: 16px 18px 20px; font-family: var(--mono); font-size: 15px; line-height: 1.24; overflow-x: auto;
+  text-spacing-trim: space-all; font-feature-settings: normal; }
 .t-acc { color: var(--term-acc); } .t-dim { color: var(--term-dim); } .t-ok { color: var(--term-ok); } .t-b { font-weight: 700; }
 .t-claw { color: var(--term-acc); }
 .tnote { font-size: 13px; color: var(--ink-3); margin-top: 10px; }
@@ -224,7 +224,7 @@ footer p { margin: 0 0 6px; max-width: 70em; }
       <div><h3>椭圆笔尖</h3><p>笔尖是一个横向略宽的椭圆（常规体 78 × 67 单位），所以竖画比横画稍粗，转角自然变圆。整套字只有这一支笔，粗细轴就是换一支更粗或更细的笔。</p></div>
       <div><h3>收笔与接笔</h3><p>出锋的收笔会轻轻变细，像笔离开纸面；从竖画里长出来的弧（n、h、m 的肩）在起笔处收窄，免得交接处糊成一团。</p></div>
       <div><h3>汉字的骨架</h3><p>汉字笔画来自 Make Me a Hanzi 的笔顺中线：去掉楷书起笔的小顿点，按原笔画轮廓重新量出起止点，再交给同一支笔书写。汉字字面适度放大，逐字校准横向占比和左右留白，让混排更紧凑；基础笔宽以西文为基准，密集字保留光学减重。笔顺是真的，所以首页的描红也按笔顺来写。</p></div>
-      <div><h3>粗体会让路</h3><p>“鬱”“爨”这样笔画密的字在粗体里会挤成墨团。构建时按每个字的笔画总长估算密度，越密的字分到的额外粗细越少。</p></div>
+      <div><h3>粗体会让路</h3><p>“鬱”“爨”这样整体笔画密的字，以及“暮”“亭”里局部紧凑的横竖结构，在粗体里容易糊成墨团。构建时会同时估算全字密度与每笔的局部平行间距，在拥挤处让笔画自动让路。</p></div>
     </div>
   </section>
 
@@ -257,8 +257,10 @@ footer p { margin: 0 0 6px; max-width: 70em; }
         <label for="tsize">字号 <input type="range" id="tsize" min="12" max="96" value="26"></label>
         <label for="tweight">字重 <input type="range" id="tweight" min="100" max="800" value="400"></label>
         <div class="chips" role="group" aria-label="OpenType 特性">
+          <button class="chip" type="button" data-fea="chws" aria-pressed="true">chws 标点挤压</button>
+          <button class="chip" type="button" data-fea="halt" aria-pressed="false">halt 半角标点</button>
+          <button class="chip" type="button" data-fea="zero" aria-pressed="false">zero 带点 0</button>
           <button class="chip" type="button" data-fea="ss01" aria-pressed="false">ss01 单层 a</button>
-          <button class="chip" type="button" data-fea="ss02" aria-pressed="false">ss02 斜线 0</button>
           <button class="chip" type="button" data-fea="ss03" aria-pressed="false">ss03 星点 i</button>
           <button class="chip" type="button" data-fea="ss04" aria-pressed="false">ss04 双层 g</button>
         </div>
@@ -565,20 +567,32 @@ const SAMPLES = {
   sym: '⏺ Read(src/main.rs)\n  ⎿  Read 128 lines\n✻ Thinking…  ☐ todo  ☒ done  ✓ ✗  ⏵⏵ ⏸  ❯ › ∴ …\n╭──┬──╮ ▁▂▃▄▅▆▇█  ⣿⡇⠿ ░▒▓  α β γ λ μ π Σ Ω ∀∃∈∑∫√≈≤≥ ←↑→↓⇒   ',
 };
 const tt = $('#ttext');
-const feats = new Set();
+const feats = new Set(['chws']);
 function applyTester() {
   tt.style.fontSize = $('#tsize').value + 'px';
   const w = +$('#tweight').value;
   tt.style.fontWeight = w; tt.style.fontVariationSettings = `"wght" ${w}`;
-  tt.style.fontFeatureSettings = [...feats].map((f) => `"${f}" 1`).join(', ') || 'normal';
+  tt.style.textSpacingTrim = (feats.has('chws') || feats.has('halt')) ? 'normal' : 'space-all';
+  const list = [...feats].map((f) => `"${f}" 1`);
+  if (!feats.has('chws')) list.push('"chws" 0');
+  if (!feats.has('halt')) list.push('"halt" 0');
+  tt.style.fontFeatureSettings = list.join(', ');
 }
 document.querySelectorAll('[data-sample]').forEach((b) => b.addEventListener('click', () => {
   document.querySelectorAll('[data-sample]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
   tt.textContent = SAMPLES[b.dataset.sample];
 }));
 document.querySelectorAll('[data-fea]').forEach((b) => b.addEventListener('click', () => {
-  const f = b.dataset.fea; if (feats.has(f)) feats.delete(f); else feats.add(f);
-  b.setAttribute('aria-pressed', feats.has(f) ? 'true' : 'false'); applyTester();
+  const f = b.dataset.fea;
+  if (feats.has(f)) {
+    feats.delete(f);
+  } else {
+    if (f === 'chws') feats.delete('halt');
+    if (f === 'halt') feats.delete('chws');
+    feats.add(f);
+  }
+  document.querySelectorAll('[data-fea]').forEach((x) => x.setAttribute('aria-pressed', feats.has(x.dataset.fea) ? 'true' : 'false'));
+  applyTester();
 }));
 ['#tsize', '#tweight'].forEach((s) => $(s).addEventListener('input', applyTester));
 tt.textContent = SAMPLES.zh; applyTester();
@@ -630,7 +644,7 @@ if (!reduce) setInterval(() => {
 }, 120);
 
 /* ================= honest pairs ================= */
-const PAIRS = [['0Oo', '零 · 大写 O · 小写 o'], ['1lI|', '一 · 小写 L · 大写 i · 竖线'], ['5S', '五 · S'], ['2Z', '二 · Z'], ['8B', '八 · B'],
+const PAIRS = [['0OoΘ', '零 · O · o · Θ'], ['1lI|', '一 · 小写 L · 大写 i · 竖线'], ['αɑa', '希腊 α · 拼音 ɑ · a'], ['5S', '五 · S'], ['2Z', '二 · Z'], ['8B', '八 · B'],
   ['rn m', 'r+n 与 m'], ['cl d', 'c+l 与 d'], ['\'"`', '单引号 · 双引号 · 反引号'], ['{([', '花 · 圆 · 方括号'], ['.,:;', '句点 · 逗号 · 冒号'],
   ['己已巳', 'jǐ · yǐ · sì'], ['未末', 'wèi · mò'], ['戊戌戍', 'wù · xū · shù'], ['土士', 'tǔ · shì'], ['人入八', 'rén · rù · bā'], ['日曰', 'rì · yuē']];
 const pairs = $('#pairs');

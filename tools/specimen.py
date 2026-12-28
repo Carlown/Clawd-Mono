@@ -1,5 +1,6 @@
 """Assemble the specimen page: inject data + subset font into index.src.html."""
 import base64
+import hashlib
 import io
 import json
 import os
@@ -100,6 +101,7 @@ def main():
         files.append({'name': f'ClawdMono-{st}.ttf', 'path': f'fonts/ClawdMono-{st}.ttf',
                       'note': f'静态 {st}（已去重叠）· 给不认可变字体的程序 · {os.path.getsize(p) / 1e6:.1f} MB'})
     shutil.copy(VF2, os.path.join(dfonts, 'ClawdMono-VF.woff2'))
+    vf2_hash = hashlib.sha256(open(VF2, 'rb').read()).hexdigest()[:8]
     src = open(SRC, encoding='utf-8').read()
     src = src.replace('__NONCJK__', f'{noncjk:,}')
     js = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
@@ -111,8 +113,8 @@ def main():
     b64 = base64.b64encode(sub).decode()
     face = ("@font-face { font-family: 'Clawd Mono'; src: url(data:font/woff2;base64," + b64 +
             ") format('woff2'); font-weight: 100 800; font-display: block; }\n"
-            "@font-face { font-family: 'Clawd Mono Full'; src: url('fonts/ClawdMono-VF.woff2') format('woff2'); "
-            "font-weight: 100 800; font-display: swap; }")
+            "@font-face { font-family: 'Clawd Mono Full'; src: url('fonts/ClawdMono-VF.woff2?v=" + vf2_hash +
+            "') format('woff2'); font-weight: 100 800; font-display: swap; }")
     src = src.replace('/*__FONTFACE__*/', face)
     src = src.replace('/*__SKEL__*/{}', skel).replace('/*__DIAG__*/{}', diag)
     src = src.replace('/*__FILES__*/[]', js(files)).replace('/*__CHARSET__*/{}', js(groups))

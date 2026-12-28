@@ -171,6 +171,16 @@ reg('uniFF3B', 0xFF3B, lambda G, c: square_br(G, c, True))
 reg('uniFF3D', 0xFF3D, lambda G, c: square_br(G, c, False))
 
 
+@g('uniFF5B', 0xFF5B)          # ｛
+def _brace_open(G, c):
+    borrow(G, c, 'braceleft', 550, dy=40)
+
+
+@g('uniFF5D', 0xFF5D)          # ｝
+def _brace_close(G, c):
+    borrow(G, c, 'braceright', 0, dy=40)
+
+
 def lenticular(G, c, opening, white=False):
     top, bot = ny(846), ny(-86)
     ym = (top + bot) / 2
@@ -206,16 +216,16 @@ def angle(G, c, opening, double):
     top, bot = ny(846), ny(-86)
     ym = (top + bot) / 2
     if opening:
-        tips = [nx(560)] if not double else [nx(545), nx(700)]
-        out = nx(950)
+        tips = [nx(620)] if not double else [nx(585), nx(740)]
+        out = nx(965)
         for tx in tips:
-            G.stroke(Sk(out - (nx(700) - tx if double else 0), top).L(tx, ym).L(out - (nx(700) - tx if double else 0), bot),
+            G.stroke(Sk(out - (nx(740) - tx if double else 0), top).L(tx, ym).L(out - (nx(740) - tx if double else 0), bot),
                      pen=cpen(c))
     else:
-        tips = [nx(440)] if not double else [nx(455), nx(300)]
-        out = nx(50)
+        tips = [nx(380)] if not double else [nx(415), nx(260)]
+        out = nx(35)
         for tx in tips:
-            G.stroke(Sk(out + (tx - nx(300) if double else 0), top).L(tx, ym).L(out + (tx - nx(300) if double else 0), bot),
+            G.stroke(Sk(out + (tx - nx(260) if double else 0), top).L(tx, ym).L(out + (tx - nx(260) if double else 0), bot),
                      pen=cpen(c))
 
 
@@ -290,7 +300,7 @@ def _yen(G, c):
 
 
 # ---------------------------------------------------------------- full-width forms
-SPECIAL = {0xFF01, 0xFF08, 0xFF09, 0xFF0C, 0xFF0E, 0xFF1A, 0xFF1B, 0xFF1F, 0xFF3B, 0xFF3D, 0xFF5E}
+SPECIAL = {0xFF01, 0xFF08, 0xFF09, 0xFF0C, 0xFF0E, 0xFF1A, 0xFF1B, 0xFF1F, 0xFF3B, 0xFF3D, 0xFF5B, 0xFF5D, 0xFF5E}
 
 
 def _fw(src):

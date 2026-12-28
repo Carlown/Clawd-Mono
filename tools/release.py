@@ -59,6 +59,7 @@ LAT_PKL = os.path.join(ROOT, 'build', 'latin.pkl.gz')
 
 def make_masters(cjk_limit=None, procs=4, part='both'):
     t = time.time()
+    os.makedirs(os.path.dirname(LAT_PKL), exist_ok=True)
     ljobs, cjobs = all_jobs(cjk_limit)
     if part in ('both', 'latin'):
         out = [job_packed(j) for j in ljobs]
